@@ -9,8 +9,8 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from run_loop import CHECKS, ROOT, judge_input, log_call, verdict
-from llm import AuthError, call
+from run_loop import CHECKS, ROOT, judge_input, log_call, refused, verdict
+from llm import AuthError, Refusal, call
 
 FIELDS = ["id", "judge_score", *CHECKS]
 OUT = ROOT / "results" / "judge-haiku.csv"
@@ -31,6 +31,9 @@ def one(row, rec, files):
         print("OK   ", row["id"], j["score"], flush=True)
     except AuthError as e:
         sys.exit(f"Claude Code is not signed in: {e}")
+    except Refusal as e:
+        lf.write(json.dumps({"id": row["id"], "error": str(e)}, ensure_ascii=False) + "\n"); lf.flush()
+        print("REFUSED", row["id"], flush=True)
     except Exception as e:
         print("ERROR", row["id"], e, flush=True)
 
@@ -46,7 +49,7 @@ def main():
         with open(OUT, "w", encoding="utf-8", newline="") as f:
             csv.DictWriter(f, FIELDS).writeheader()
     for _ in range(3):
-        done = {r["id"] for r in csv.DictReader(open(OUT, encoding="utf-8"))}
+        done = {r["id"] for r in csv.DictReader(open(OUT, encoding="utf-8"))} | refused(ROOT / "runs/log-judge-haiku.jsonl")
         todo = [r for r in rows if r["id"] not in done]
         print(f"{len(todo)} to judge again, {len(done)} done", flush=True)
         if not todo:

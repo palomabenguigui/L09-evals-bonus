@@ -16,6 +16,10 @@ class AuthError(RuntimeError):
     pass
 
 
+class Refusal(RuntimeError):
+    """The model's safety filter blocked the text. A result: recorded, never retried."""
+
+
 def first_json(text: str) -> dict | None:
     """First JSON object found in text, or None."""
     dec, i = json.JSONDecoder(), text.find("{")
@@ -40,6 +44,8 @@ def _once(model: str, system: str, text: str) -> dict:
         msg = str(out.get("result") or r.stderr or r.stdout).strip()[:300]
         if AUTH.search(msg):
             raise AuthError(msg)
+        if "can't help with this" in msg or "legal/aup" in msg:
+            raise Refusal(msg.replace("\n", " "))
         raise RuntimeError(f"claude error: {msg}")
     u = out.get("usage", {})
     return {"text": out["result"].strip(), "model": model,
@@ -56,7 +62,7 @@ def call(model: str, system: str, text: str) -> dict:
     while True:
         try:
             return _once(model, system, text)
-        except AuthError:
+        except (AuthError, Refusal):
             raise
         except Exception as e:
             if LIMIT.search(str(e)) and waits < MAX_WAITS:

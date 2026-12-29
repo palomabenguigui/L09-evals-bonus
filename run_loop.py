@@ -51,6 +51,14 @@ def verdict(reply: str) -> dict:
     return j
 
 
+def refused(path) -> set:
+    """Ids blocked by a safety filter: missing data, not errors to try again."""
+    if not path.exists():
+        return set()
+    rs = [json.loads(x) for x in open(path, encoding="utf-8")]
+    return {r["id"] for r in rs if "can't help with this" in r.get("error", "")}
+
+
 def log_call(f, lid, step, role, r):
     with LOCK:
         f.write(json.dumps({"id": lid, "step": step, "role": role, "model": r["model"],
@@ -125,7 +133,7 @@ def main() -> None:
             csv.DictWriter(f, FIELDS).writeheader()
     for attempt in range(3):  # loops that failed get two more passes
         with open(out, encoding="utf-8", newline="") as f:
-            done = {r["id"] for r in csv.DictReader(f)}
+            done = {r["id"] for r in csv.DictReader(f)} | refused(ROOT / "runs/log.jsonl")
         todo = [j for j in jobs if j[0] not in done]
         print(f"pass {attempt + 1}: {len(todo)} loop(s) to run, {len(jobs) - len(todo)} done", flush=True)
         if not todo:

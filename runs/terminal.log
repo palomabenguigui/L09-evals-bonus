@@ -1,1 +1,613 @@
 === start 2026-12-29 14:20:47
+https://github.com/palomabenguigui/L09-evals-bonus
+To https://github.com/palomabenguigui/L09-evals-bonus.git
+ * [new branch]      HEAD -> main
+branch 'main' set up to track 'origin/main'.
+=== 1/5 metrics selftest
+Downloading numpy (5.6MiB)
+Downloading rapidfuzz (1.3MiB)
+ Downloaded rapidfuzz
+ Downloaded numpy
+Installed 48 packages in 802ms
+pair          levenshtein_sim  cosine_sim  cosine_dist
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 9526.09it/s]
+ORIG vs R1             0.7342      0.9838       0.0162
+ORIG vs R3             0.7595      0.6845       0.3155
+=== 2/5 pilot: one text
+Installed 48 packages in 317ms
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 10663.94it/s]
+pass 1: 33 loop(s) to run, 0 done
+OK    t1-none-0.0-s44 judge=5 cos=0.98 hebrew_ok=False
+OK    t1-none-0.0-s43 judge=5 cos=0.98 hebrew_ok=True
+OK    t1-char-0.1-s42 judge=5 cos=0.96 hebrew_ok=True
+OK    t1-none-0.0-s42 judge=3 cos=0.97 hebrew_ok=False
+OK    t1-char-0.1-s43 judge=3 cos=0.88 hebrew_ok=True
+OK    t1-char-0.1-s44 judge=5 cos=0.97 hebrew_ok=True
+OK    t1-char-0.2-s43 judge=4 cos=0.98 hebrew_ok=True
+OK    t1-char-0.2-s42 judge=4 cos=0.86 hebrew_ok=True
+OK    t1-char-0.2-s44 judge=4 cos=0.94 hebrew_ok=True
+OK    t1-char-0.3-s43 judge=3 cos=0.95 hebrew_ok=False
+OK    t1-char-0.3-s42 judge=3 cos=0.93 hebrew_ok=True
+ERROR t1-char-0.4-s42 RuntimeError: claude error: API Error: Haiku 5.5 can't help with this. Start a new session to continue.
+
+Learn more: https://www.anthropic.com/legal/aup
+
+Details: `[bio]`
+
+Request ID: req_011CiW1XNiwBiQL4y59V1pBz
+
+Message ID: msg_011CiW1XNmfkdMQPjDNq4qYJ
+OK    t1-char-0.3-s44 judge=4 cos=0.94 hebrew_ok=True
+ERROR t1-char-0.4-s43 RuntimeError: claude error: API Error: Haiku 5.5 can't help with this. Start a new session to continue.
+
+Learn more: https://www.anthropic.com/legal/aup
+
+Details: `[bio]`
+
+Request ID: req_011CiW1XdhbDSZVrH7s9W84z
+
+Message ID: msg_011CiW1XdkKg5d8HrSrGFc4f
+ERROR t1-char-0.5-s42 RuntimeError: claude error: API Error: Haiku 5.5 can't help with this. Start a new session to continue.
+
+Learn more: https://www.anthropic.com/legal/aup
+
+Details: `[bio]`
+
+Request ID: req_011CiW1XwvTdapertAmPnWf9
+
+Message ID: msg_011CiW1Xwygd69YfD9VLufjE
+ERROR t1-char-0.5-s43 RuntimeError: claude error: API Error: Haiku 5.5 can't help with this. Start a new session to continue.
+
+Learn more: https://www.anthropic.com/legal/aup
+
+Details: `[bio]`
+
+Request ID: req_011CiW1Y7zC8msS9QscnYCFm
+
+Message ID: msg_011CiW1Y88sVUGG1EFEijTQ8
+ERROR t1-char-0.5-s44 RuntimeError: claude error: API Error: Haiku 5.5 can't help with this. Start a new session to continue.
+
+Learn more: https://www.anthropic.com/legal/aup
+
+Details: `[bio]`
+
+Request ID: req_011CiW1YCVK3US5RJs77U9Le
+
+Message ID: msg_011CiW1YCZ2pJEdqQZVocn72
+OK    t1-char-0.4-s44 judge=3 cos=0.89 hebrew_ok=False
+OK    t1-word-0.1-s42 judge=2 cos=0.84 hebrew_ok=False
+OK    t1-word-0.1-s44 judge=3 cos=0.83 hebrew_ok=True
+OK    t1-word-0.1-s43 judge=3 cos=0.76 hebrew_ok=True
+OK    t1-word-0.2-s42 judge=0 cos=0.58 hebrew_ok=True
+OK    t1-word-0.2-s43 judge=2 cos=0.73 hebrew_ok=True
+OK    t1-word-0.3-s42 judge=1 cos=0.50 hebrew_ok=True
+OK    t1-word-0.2-s44 judge=2 cos=0.41 hebrew_ok=True
+ERROR t1-word-0.3-s44 RuntimeError: claude error: API Error: Haiku 5.5 can't help with this. Start a new session to continue.
+
+Learn more: https://www.anthropic.com/legal/aup
+
+Details: `[bio]`
+
+Request ID: req_011CiW1b2D1k7Fi7wUjajqmE
+
+Message ID: msg_011CiW1b2FViwmMXKcDWFEBg
+ERROR t1-word-0.4-s44 RuntimeError: claude error: API Error: Haiku 5.5 can't help with this. Start a new session to continue.
+
+Learn more: https://www.anthropic.com/legal/aup
+
+Details: `[bio]`
+
+Request ID: req_011CiW1bZwjWNYy2bzPeZDHq
+
+Message ID: msg_011CiW1bZziMu4pspY3KAKEd
+ERROR t1-word-0.4-s43 RuntimeError: claude error: API Error: Haiku 5.5 can't help with this. Start a new session to continue.
+
+Learn more: https://www.anthropic.com/legal/aup
+
+Details: `[bio]`
+
+Request ID: req_011CiW1bZ59UAYWDBnJiXGkv
+
+Message ID: msg_011CiW1bZ7sweFr9ucWA5PPs
+OK    t1-word-0.3-s43 judge=2 cos=0.64 hebrew_ok=True
+ERROR t1-word-0.5-s43 RuntimeError: claude error: API Error: Haiku 5.5 can't help with this. Start a new session to continue.
+
+Learn more: https://www.anthropic.com/legal/aup
+
+Details: `[bio]`
+
+Request ID: req_011CiW1c9822HTFqcjr8yCTV
+
+Message ID: msg_011CiW1c9AVm8ctPNTutsh7J
+ERROR t1-word-0.5-s42 RuntimeError: claude error: API Error: Haiku 5.5 can't help with this. Start a new session to continue.
+
+Learn more: https://www.anthropic.com/legal/aup
+
+Details: `[bio]`
+
+Request ID: req_011CiW1c9Ubnc98fe626NAGw
+
+Message ID: msg_011CiW1c9XKwjwMFv4xyamZR
+OK    t1-word-0.4-s42 judge=2 cos=0.33 hebrew_ok=True
+OK    t1-word-0.5-s44 judge=0 cos=0.25 hebrew_ok=True
+pass 2: 10 loop(s) to run, 23 done
+ERROR t1-char-0.5-s42 RuntimeError: claude error: API Error: Haiku 5.5 can't help with this. Start a new session to continue.
+
+Learn more: https://www.anthropic.com/legal/aup
+
+Details: `[bio]`
+
+Request ID: req_011CiW1dd2L27VAazNe7Tv1Z
+
+Message ID: msg_011CiW1ddCFR5TQXfHqL5ECE
+ERROR t1-char-0.4-s43 RuntimeError: claude error: API Error: Haiku 5.5 can't help with this. Start a new session to continue.
+
+Learn more: https://www.anthropic.com/legal/aup
+
+Details: `[bio]`
+
+Request ID: req_011CiW1ddZaHN8kBhN3QPd8x
+
+Message ID: msg_011CiW1ddcoa7JQPKEU2MqrL
+ERROR t1-char-0.5-s43 RuntimeError: claude error: API Error: Haiku 5.5 can't help with this. Start a new session to continue.
+
+Learn more: https://www.anthropic.com/legal/aup
+
+Details: `[bio]`
+
+Request ID: req_011CiW1ddQQRXtKwDj5EBEmm
+
+Message ID: msg_011CiW1ddTsd6b9RboEbyJXn
+ERROR t1-word-0.3-s44 RuntimeError: claude error: API Error: Haiku 5.5 can't help with this. Start a new session to continue.
+
+Learn more: https://www.anthropic.com/legal/aup
+
+Details: `[bio]`
+
+Request ID: req_011CiW1eCpKkXPEkq6VvmVY6
+
+Message ID: msg_011CiW1eCsJGFqXu8PhneqcB
+ERROR t1-char-0.5-s44 RuntimeError: claude error: API Error: Haiku 5.5 can't help with this. Start a new session to continue.
+
+Learn more: https://www.anthropic.com/legal/aup
+
+Details: `[bio]`
+
+Request ID: req_011CiW1eCt3UNbhxeUP74czi
+
+Message ID: msg_011CiW1eCw26m3fE9tREFswM
+OK    t1-char-0.4-s42 judge=3 cos=0.91 hebrew_ok=True
+ERROR t1-word-0.4-s44 RuntimeError: claude error: API Error: Haiku 5.5 can't help with this. Start a new session to continue.
+
+Learn more: https://www.anthropic.com/legal/aup
+
+Details: `[bio]`
+
+Request ID: req_011CiW1emRt731S81SJuTg1H
+
+Message ID: msg_011CiW1emUcHhUG8xwZSZDn2
+ERROR t1-word-0.5-s42 RuntimeError: claude error: API Error: Haiku 5.5 can't help with this. Start a new session to continue.
+
+Learn more: https://www.anthropic.com/legal/aup
+
+Details: `[bio]`
+
+Request ID: req_011CiW1emTcdonmSJC99CDRc
+
+Message ID: msg_011CiW1emWqaWobmsTSkUjCN
+ERROR t1-word-0.5-s43 RuntimeError: claude error: API Error: Haiku 5.5 can't help with this. Start a new session to continue.
+
+Learn more: https://www.anthropic.com/legal/aup
+
+Details: `[bio]`
+
+Request ID: req_011CiW1f7cp3f2KH14ZVqnKk
+
+Message ID: msg_011CiW1f7kzpZrHLKwJGwt6K
+OK    t1-word-0.4-s43 judge=1 cos=0.35 hebrew_ok=True
+pass 3: 8 loop(s) to run, 25 done
+ERROR t1-char-0.5-s42 RuntimeError: claude error: API Error: Haiku 5.5 can't help with this. Start a new session to continue.
+
+Learn more: https://www.anthropic.com/legal/aup
+
+Details: `[bio]`
+
+Request ID: req_011CiW1foSx2khZfSmMwGWkD
+
+Message ID: msg_011CiW1foVgUT5SoTP1tTp6T
+ERROR t1-char-0.5-s43 RuntimeError: claude error: API Error: Haiku 5.5 can't help with this. Start a new session to continue.
+
+Learn more: https://www.anthropic.com/legal/aup
+
+Details: `[bio]`
+
+Request ID: req_011CiW1foAafkZuDwbVc17V4
+
+Message ID: msg_011CiW1foDJqceSqBezJniKX
+ERROR t1-char-0.5-s44 RuntimeError: claude error: API Error: Haiku 5.5 can't help with this. Start a new session to continue.
+
+Learn more: https://www.anthropic.com/legal/aup
+
+Details: `[bio]`
+
+Request ID: req_011CiW1foDZGRc35mXrLD9kA
+
+Message ID: msg_011CiW1foGHio6PJUdSzgvvt
+ERROR t1-word-0.3-s44 RuntimeError: claude error: API Error: Haiku 5.5 can't help with this. Start a new session to continue.
+
+Learn more: https://www.anthropic.com/legal/aup
+
+Details: `[bio]`
+
+Request ID: req_011CiW1gLcSE7znUn6cAijX3
+
+Message ID: msg_011CiW1gLxmpVzxzm6RKMCXQ
+ERROR t1-word-0.5-s42 RuntimeError: claude error: API Error: Haiku 5.5 can't help with this. Start a new session to continue.
+
+Learn more: https://www.anthropic.com/legal/aup
+
+Details: `[bio]`
+
+Request ID: req_011CiW1gMYzTCYjLKpDTgG18
+
+Message ID: msg_011CiW1gMbj1JwkghdYnQH3k
+ERROR t1-word-0.4-s44 RuntimeError: claude error: API Error: Haiku 5.5 can't help with this. Start a new session to continue.
+
+Learn more: https://www.anthropic.com/legal/aup
+
+Details: `[bio]`
+
+Request ID: req_011CiW1gNGuMhxErT16NNEZy
+
+Message ID: msg_011CiW1gNLNaYU7KL2gSJHLR
+ERROR t1-word-0.5-s43 RuntimeError: claude error: API Error: Haiku 5.5 can't help with this. Start a new session to continue.
+
+Learn more: https://www.anthropic.com/legal/aup
+
+Details: `[bio]`
+
+Request ID: req_011CiW1guf3FmQHhA1odX718
+
+Message ID: msg_011CiW1gui1sRsvuRJHqR6G8
+OK    t1-char-0.4-s43 judge=3 cos=0.87 hebrew_ok=True
+Pilot cost so far: $0.2693 (API-equivalent). Projection for 6 texts: $1.62
+=== 3/5 all texts
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 27388.56it/s]
+pass 1: 165 loop(s) to run, 33 done
+OK    t2-none-0.0-s43 judge=3 cos=0.72 hebrew_ok=True
+OK    t2-none-0.0-s42 judge=5 cos=0.98 hebrew_ok=True
+OK    t2-none-0.0-s44 judge=5 cos=0.97 hebrew_ok=True
+OK    t2-char-0.1-s42 judge=3 cos=0.68 hebrew_ok=True
+OK    t2-char-0.1-s44 judge=4 cos=0.74 hebrew_ok=True
+OK    t2-char-0.1-s43 judge=1 cos=0.96 hebrew_ok=True
+OK    t2-char-0.2-s42 judge=4 cos=0.70 hebrew_ok=True
+OK    t2-char-0.2-s43 judge=2 cos=0.96 hebrew_ok=True
+OK    t2-char-0.2-s44 judge=2 cos=0.68 hebrew_ok=True
+OK    t2-char-0.3-s42 judge=2 cos=0.94 hebrew_ok=True
+OK    t2-char-0.3-s43 judge=1 cos=0.81 hebrew_ok=True
+OK    t2-char-0.3-s44 judge=3 cos=0.68 hebrew_ok=False
+ERROR t2-char-0.5-s42 Refusal: API Error: Haiku 5.5 can't help with this. Start a new session to continue.  Learn more: https://www.anthropic.com/legal/aup  Details: `[bio]`  Request ID: req_011CiW1mNNkGKpAHHx2hxXuW  Message ID: msg_011CiW1mNRxs4XpoVygekmtb
+ERROR t2-char-0.5-s43 Refusal: API Error: Haiku 5.5 can't help with this. Start a new session to continue.  Learn more: https://www.anthropic.com/legal/aup  Details: `[bio]`  Request ID: req_011CiW1mXjK8tg3NQXr5GcS5  Message ID: msg_011CiW1mXskFX9uXZ86FEUpd
+ERROR t2-char-0.4-s43 Refusal: API Error: Haiku 5.5 can't help with this. Start a new session to continue.  Learn more: https://www.anthropic.com/legal/aup  Details: `[bio]`  Request ID: req_011CiW1mAmz48jgVrB2aXELp  Message ID: msg_011CiW1mApiR3YEXPHnEyYWg
+OK    t2-char-0.4-s44 judge=1 cos=0.62 hebrew_ok=True
+OK    t2-char-0.4-s42 judge=2 cos=0.67 hebrew_ok=True
+OK    t2-word-0.1-s42 judge=2 cos=0.87 hebrew_ok=True
+OK    t2-char-0.5-s44 judge=0 cos=0.74 hebrew_ok=True
+OK    t2-word-0.1-s44 judge=2 cos=0.81 hebrew_ok=True
+OK    t2-word-0.1-s43 judge=1 cos=0.89 hebrew_ok=True
+OK    t2-word-0.2-s42 judge=0 cos=0.69 hebrew_ok=True
+OK    t2-word-0.2-s43 judge=1 cos=0.76 hebrew_ok=True
+OK    t2-word-0.2-s44 judge=0 cos=0.34 hebrew_ok=True
+OK    t2-word-0.3-s42 judge=0 cos=0.48 hebrew_ok=True
+ERROR t2-word-0.4-s43 Refusal: API Error: Haiku 5.5 can't help with this. Start a new session to continue.  Learn more: https://www.anthropic.com/legal/aup  Details: `[bio]`  Request ID: req_011CiW1q2THx1ZXqzbmNzrya  Message ID: msg_011CiW1q2W1oQFSEd5rwj3rT
+ERROR t2-word-0.4-s44 Refusal: API Error: Haiku 5.5 can't help with this. Start a new session to continue.  Learn more: https://www.anthropic.com/legal/aup  Details: `[bio]`  Request ID: req_011CiW1qDgyK6qNQbhSWNafd  Message ID: msg_011CiW1qE1p9d541V2KLPFWs
+OK    t2-word-0.3-s43 judge=1 cos=0.59 hebrew_ok=False
+ERROR t2-word-0.5-s43 Refusal: API Error: Haiku 5.5 can't help with this. Start a new session to continue.  Learn more: https://www.anthropic.com/legal/aup  Details: `[bio]`  Request ID: req_011CiW1qavQfMVQ8HTjyJSoe  Message ID: msg_011CiW1qaysynrRhijKJtXrp
+OK    t2-word-0.3-s44 judge=0 cos=0.35 hebrew_ok=False
+ERROR t2-word-0.5-s42 Refusal: API Error: Haiku 5.5 can't help with this. Start a new session to continue.  Learn more: https://www.anthropic.com/legal/aup  Details: `[bio]`  Request ID: req_011CiW1qZUqxTMQPzVVp7uzz  Message ID: msg_011CiW1qZXZwfKztHBeS3dDQ
+ERROR t2-word-0.5-s44 Refusal: API Error: Haiku 5.5 can't help with this. Start a new session to continue.  Learn more: https://www.anthropic.com/legal/aup  Details: `[bio]`  Request ID: req_011CiW1qmKVG2y4S1PnYzpKh  Message ID: msg_011CiW1qmPT7rJ1Dd7tyWBwj
+OK    t2-word-0.4-s42 judge=0 cos=0.43 hebrew_ok=True
+OK    t3-none-0.0-s42 judge=3 cos=0.82 hebrew_ok=True
+OK    t3-none-0.0-s44 judge=5 cos=0.83 hebrew_ok=True
+OK    t3-none-0.0-s43 judge=5 cos=0.85 hebrew_ok=True
+OK    t3-char-0.1-s42 judge=2 cos=0.79 hebrew_ok=True
+OK    t3-char-0.1-s43 judge=5 cos=0.80 hebrew_ok=True
+OK    t3-char-0.1-s44 judge=5 cos=0.87 hebrew_ok=True
+OK    t3-char-0.2-s42 judge=5 cos=0.88 hebrew_ok=True
+OK    t3-char-0.2-s44 judge=5 cos=0.81 hebrew_ok=True
+OK    t3-char-0.2-s43 judge=3 cos=0.81 hebrew_ok=True
+OK    t3-char-0.3-s42 judge=1 cos=0.67 hebrew_ok=True
+ERROR t3-char-0.4-s42 Refusal: API Error: Haiku 5.5 can't help with this. Start a new session to continue.  Learn more: https://www.anthropic.com/legal/aup  Details: `[bio]`  Request ID: req_011CiW1u5BMrBing1xzKj1Yj  Message ID: msg_011CiW1u5ELPiNYgyNqsCZKb
+OK    t3-char-0.3-s43 judge=3 cos=0.81 hebrew_ok=True
+OK    t3-char-0.3-s44 judge=1 cos=0.76 hebrew_ok=True
+OK    t3-char-0.4-s43 judge=1 cos=0.70 hebrew_ok=True
+ERROR t3-char-0.5-s44 Refusal: API Error: Haiku 5.5 can't help with this. Start a new session to continue.  Learn more: https://www.anthropic.com/legal/aup  Details: `[bio]`  Request ID: req_011CiW1vXZ9XMCnkiCmmJtDL  Message ID: msg_011CiW1vXgqQsYEyWtbyE6UG
+ERROR t3-char-0.5-s43 Refusal: API Error: Haiku 5.5 can't help with this. Start a new session to continue.  Learn more: https://www.anthropic.com/legal/aup  Details: `[bio]`  Request ID: req_011CiW1vLYcQS7Auaq1vavVh  Message ID: msg_011CiW1vLbLggcW39EUMR7jG
+OK    t3-char-0.5-s42 judge=2 cos=0.61 hebrew_ok=True
+OK    t3-char-0.4-s44 judge=3 cos=0.78 hebrew_ok=True
+OK    t3-word-0.1-s42 judge=2 cos=0.80 hebrew_ok=True
+OK    t3-word-0.1-s43 judge=3 cos=0.80 hebrew_ok=True
+OK    t3-word-0.1-s44 judge=2 cos=0.79 hebrew_ok=True
+OK    t3-word-0.2-s43 judge=2 cos=0.67 hebrew_ok=True
+ERROR t3-word-0.3-s43 Refusal: API Error: Haiku 5.5 can't help with this. Start a new session to continue.  Learn more: https://www.anthropic.com/legal/aup  Details: `[bio]`  Request ID: req_011CiW1yAD6ByaKHZEzxyiJX  Message ID: msg_011CiW1yAGKJAfzMGvxcDm3U
+OK    t3-word-0.2-s42 judge=2 cos=0.51 hebrew_ok=True
+ERROR t3-word-0.3-s44 Refusal: API Error: Haiku 5.5 can't help with this. Start a new session to continue.  Learn more: https://www.anthropic.com/legal/aup  Details: `[bio]`  Request ID: req_011CiW1yMGrDHTC2WaRE6ii3  Message ID: msg_011CiW1yMKq1xapMdv1imsdt
+ERROR t3-word-0.4-s43 Refusal: API Error: Haiku 5.5 can't help with this. Start a new session to continue.  Learn more: https://www.anthropic.com/legal/aup  Details: `[bio]`  Request ID: req_011CiW1yXNKXFYJt3vPduHbB  Message ID: msg_011CiW1yXRHuKRE5tuLB69jS
+OK    t3-word-0.2-s44 judge=2 cos=0.50 hebrew_ok=True
+ERROR t3-word-0.4-s44 Refusal: API Error: Haiku 5.5 can't help with this. Start a new session to continue.  Learn more: https://www.anthropic.com/legal/aup  Details: `[bio]`  Request ID: req_011CiW1yiJPk9nsvMbFhKSzg  Message ID: msg_011CiW1yiS5VSW4MzyHJ2vck
+ERROR t3-word-0.5-s42 Refusal: API Error: Haiku 5.5 can't help with this. Start a new session to continue.  Learn more: https://www.anthropic.com/legal/aup  Details: `[bio]`  Request ID: req_011CiW1ym7JxykoRHUfcbTjc  Message ID: msg_011CiW1ym9nw67sDxQnKtE39
+ERROR t3-word-0.5-s43 Refusal: API Error: Haiku 5.5 can't help with this. Start a new session to continue.  Learn more: https://www.anthropic.com/legal/aup  Details: `[bio]`  Request ID: req_011CiW1ytjwxDrqWyhVWsoy6  Message ID: msg_011CiW1ytofcsdAzSYiGph2f
+ERROR t3-word-0.5-s44 Refusal: API Error: Haiku 5.5 can't help with this. Start a new session to continue.  Learn more: https://www.anthropic.com/legal/aup  Details: `[bio]`  Request ID: req_011CiW1yvwenogWQLZZVSdik  Message ID: msg_011CiW1yw6piY1WrfbYyGL27
+OK    t3-word-0.3-s42 judge=1 cos=0.49 hebrew_ok=True
+OK    t3-word-0.4-s42 judge=0 cos=0.47 hebrew_ok=True
+OK    t4-none-0.0-s42 judge=4 cos=0.98 hebrew_ok=True
+OK    t4-none-0.0-s43 judge=4 cos=0.98 hebrew_ok=True
+OK    t4-none-0.0-s44 judge=0 cos=0.19 hebrew_ok=False
+OK    t4-char-0.1-s43 judge=2 cos=0.79 hebrew_ok=True
+OK    t4-char-0.1-s44 judge=5 cos=0.99 hebrew_ok=True
+OK    t4-char-0.1-s42 judge=3 cos=0.95 hebrew_ok=True
+OK    t4-char-0.2-s42 judge=3 cos=0.75 hebrew_ok=True
+OK    t4-char-0.2-s44 judge=2 cos=0.81 hebrew_ok=True
+OK    t4-char-0.2-s43 judge=3 cos=0.82 hebrew_ok=True
+OK    t4-char-0.3-s43 judge=2 cos=0.77 hebrew_ok=True
+OK    t4-char-0.3-s42 judge=2 cos=0.76 hebrew_ok=True
+ERROR t4-char-0.4-s44 Refusal: API Error: Haiku 5.5 can't help with this. Start a new session to continue.  Learn more: https://www.anthropic.com/legal/aup  Details: `[bio]`  Request ID: req_011CiW23umKc5PFCAj5xC24c  Message ID: msg_011CiW23uooboem6Vr8uDegw
+OK    t4-char-0.3-s44 judge=1 cos=0.82 hebrew_ok=True
+OK    t4-char-0.4-s42 judge=2 cos=0.71 hebrew_ok=True
+OK    t4-char-0.4-s43 judge=2 cos=0.61 hebrew_ok=True
+ERROR t4-char-0.5-s44 Refusal: API Error: Haiku 5.5 can't help with this. Start a new session to continue.  Learn more: https://www.anthropic.com/legal/aup  Details: `[bio]`  Request ID: req_011CiW25Eu3B1sFdpjMrqS3Q  Message ID: msg_011CiW25Ewm5k38Kxeph2Phk
+OK    t4-char-0.5-s42 judge=1 cos=0.77 hebrew_ok=True
+OK    t4-char-0.5-s43 judge=1 cos=0.73 hebrew_ok=True
+OK    t4-word-0.1-s42 judge=1 cos=0.80 hebrew_ok=True
+OK    t4-word-0.1-s43 judge=2 cos=0.79 hebrew_ok=True
+OK    t4-word-0.1-s44 judge=2 cos=0.87 hebrew_ok=True
+OK    t4-word-0.2-s42 judge=1 cos=0.76 hebrew_ok=False
+OK    t4-word-0.2-s43 judge=2 cos=0.86 hebrew_ok=True
+OK    t4-word-0.3-s42 judge=0 cos=0.66 hebrew_ok=True
+OK    t4-word-0.2-s44 judge=2 cos=0.74 hebrew_ok=False
+OK    t4-word-0.3-s43 judge=1 cos=0.67 hebrew_ok=False
+OK    t4-word-0.3-s44 judge=1 cos=0.59 hebrew_ok=True
+OK    t4-word-0.4-s42 judge=0 cos=0.61 hebrew_ok=True
+OK    t4-word-0.4-s43 judge=0 cos=0.63 hebrew_ok=True
+ERROR t4-word-0.5-s43 Refusal: API Error: Haiku 5.5 can't help with this. Start a new session to continue.  Learn more: https://www.anthropic.com/legal/aup  Details: `[bio]`  Request ID: req_011CiW29zw3SbZs5miat3owD  Message ID: msg_011CiW29zz1oym4gBs22WbRk
+OK    t4-word-0.4-s44 judge=0 cos=0.59 hebrew_ok=True
+OK    t4-word-0.5-s42 judge=0 cos=0.55 hebrew_ok=False
+OK    t5-none-0.0-s42 judge=4 cos=0.96 hebrew_ok=True
+OK    t5-none-0.0-s43 judge=5 cos=0.99 hebrew_ok=True
+OK    t4-word-0.5-s44 judge=0 cos=0.53 hebrew_ok=True
+OK    t5-none-0.0-s44 judge=4 cos=0.99 hebrew_ok=True
+OK    t5-char-0.1-s42 judge=4 cos=0.99 hebrew_ok=True
+OK    t5-char-0.1-s43 judge=2 cos=0.90 hebrew_ok=True
+OK    t5-char-0.2-s42 judge=2 cos=0.74 hebrew_ok=True
+OK    t5-char-0.1-s44 judge=2 cos=0.97 hebrew_ok=True
+OK    t5-char-0.2-s43 judge=3 cos=0.97 hebrew_ok=True
+OK    t5-char-0.2-s44 judge=3 cos=0.97 hebrew_ok=True
+OK    t5-char-0.3-s42 judge=2 cos=0.68 hebrew_ok=True
+OK    t5-char-0.3-s43 judge=1 cos=0.94 hebrew_ok=True
+ERROR t5-char-0.4-s44 Refusal: API Error: Haiku 5.5 can't help with this. Start a new session to continue.  Learn more: https://www.anthropic.com/legal/aup  Details: `[bio]`  Request ID: req_011CiW2E9Fi2biRV6hXrBVoj  Message ID: msg_011CiW2E9JvxHfWw8hLSckmm
+OK    t5-char-0.3-s44 judge=2 cos=0.92 hebrew_ok=True
+ERROR t5-char-0.5-s42 Refusal: API Error: Haiku 5.5 can't help with this. Start a new session to continue.  Learn more: https://www.anthropic.com/legal/aup  Details: `[bio]`  Request ID: req_011CiW2EaC9UxjfNBAda4ZFH  Message ID: msg_011CiW2EaKLboSbDJzxcP3Kg
+ERROR t5-char-0.5-s44 Refusal: API Error: Haiku 5.5 can't help with this. Start a new session to continue.  Learn more: https://www.anthropic.com/legal/aup  Details: `[bio]`  Request ID: req_011CiW2EjFMbkGXcNHYuDRNu  Message ID: msg_011CiW2EjK5LrQWJ3vT8pgd9
+OK    t5-char-0.4-s42 judge=1 cos=0.61 hebrew_ok=True
+OK    t5-word-0.1-s42 judge=2 cos=0.71 hebrew_ok=True
+OK    t5-char-0.4-s43 judge=1 cos=0.89 hebrew_ok=True
+OK    t5-word-0.1-s44 judge=1 cos=0.10 hebrew_ok=True
+OK    t5-word-0.1-s43 judge=3 cos=0.96 hebrew_ok=True
+OK    t5-char-0.5-s43 judge=0 cos=0.60 hebrew_ok=True
+OK    t5-word-0.2-s42 judge=1 cos=0.67 hebrew_ok=True
+OK    t5-word-0.2-s43 judge=1 cos=0.80 hebrew_ok=True
+OK    t5-word-0.3-s42 judge=0 cos=0.55 hebrew_ok=True
+OK    t5-word-0.2-s44 judge=2 cos=0.56 hebrew_ok=True
+ERROR t5-word-0.4-s43 Refusal: API Error: Haiku 5.5 can't help with this. Start a new session to continue.  Learn more: https://www.anthropic.com/legal/aup  Details: `[bio]`  Request ID: req_011CiW2JJHJAa4FTanHTWXGe  Message ID: msg_011CiW2JJLGqTHQv7ZpHaJsU
+OK    t5-word-0.3-s43 judge=1 cos=0.68 hebrew_ok=True
+ERROR t5-word-0.5-s42 Refusal: API Error: Haiku 5.5 can't help with this. Start a new session to continue.  Learn more: https://www.anthropic.com/legal/aup  Details: `[bio]`  Request ID: req_011CiW2KEGyJkXBbEmfPaNv9  Message ID: msg_011CiW2KELCHXxmVNEmurnpW
+OK    t5-word-0.3-s44 judge=0 cos=0.53 hebrew_ok=True
+OK    t5-word-0.4-s42 judge=0 cos=0.54 hebrew_ok=True
+ERROR t5-word-0.5-s43 Refusal: API Error: Haiku 5.5 can't help with this. Start a new session to continue.  Learn more: https://www.anthropic.com/legal/aup  Details: `[bio]`  Request ID: req_011CiW2KQMT1y84aY3LD8qfn  Message ID: msg_011CiW2KQQv4yn2VixGLZHfS
+ERROR t5-word-0.5-s44 Refusal: API Error: Haiku 5.5 can't help with this. Start a new session to continue.  Learn more: https://www.anthropic.com/legal/aup  Details: `[bio]`  Request ID: req_011CiW2KU1UBiHT9UXx1WKD5  Message ID: msg_011CiW2KU4guhpCWoY6Hpx8D
+OK    t5-word-0.4-s44 judge=0 cos=0.40 hebrew_ok=True
+OK    t6-none-0.0-s43 judge=1 cos=0.03 hebrew_ok=False
+OK    t6-none-0.0-s42 judge=5 cos=0.99 hebrew_ok=True
+OK    t6-none-0.0-s44 judge=5 cos=0.96 hebrew_ok=True
+OK    t6-char-0.1-s42 judge=3 cos=0.97 hebrew_ok=True
+OK    t6-char-0.1-s43 judge=3 cos=0.96 hebrew_ok=True
+OK    t6-char-0.1-s44 judge=4 cos=0.97 hebrew_ok=True
+OK    t6-char-0.2-s42 judge=0 cos=0.96 hebrew_ok=True
+OK    t6-char-0.2-s43 judge=2 cos=0.88 hebrew_ok=True
+OK    t6-char-0.2-s44 judge=0 cos=0.87 hebrew_ok=True
+OK    t6-char-0.3-s42 judge=0 cos=0.92 hebrew_ok=True
+OK    t6-char-0.3-s43 judge=0 cos=0.93 hebrew_ok=True
+OK    t6-char-0.3-s44 judge=0 cos=0.82 hebrew_ok=True
+OK    t6-char-0.4-s42 judge=0 cos=0.83 hebrew_ok=True
+OK    t6-char-0.4-s44 judge=0 cos=0.78 hebrew_ok=True
+OK    t6-char-0.4-s43 judge=0 cos=0.23 hebrew_ok=False
+OK    t6-char-0.5-s42 judge=0 cos=0.69 hebrew_ok=True
+OK    t6-char-0.5-s43 judge=0 cos=0.52 hebrew_ok=True
+OK    t6-word-0.1-s42 judge=1 cos=0.95 hebrew_ok=True
+OK    t6-word-0.1-s43 judge=3 cos=0.97 hebrew_ok=True
+OK    t6-char-0.5-s44 judge=0 cos=0.69 hebrew_ok=False
+OK    t6-word-0.1-s44 judge=2 cos=0.91 hebrew_ok=True
+OK    t6-word-0.2-s44 judge=0 cos=0.85 hebrew_ok=True
+OK    t6-word-0.2-s42 judge=0 cos=0.92 hebrew_ok=True
+OK    t6-word-0.3-s42 judge=0 cos=0.73 hebrew_ok=True
+OK    t6-word-0.2-s43 judge=3 cos=0.83 hebrew_ok=True
+OK    t6-word-0.4-s42 judge=0 cos=0.69 hebrew_ok=True
+OK    t6-word-0.3-s43 judge=2 cos=0.83 hebrew_ok=True
+OK    t6-word-0.3-s44 judge=0 cos=0.63 hebrew_ok=True
+OK    t6-word-0.4-s43 judge=2 cos=0.59 hebrew_ok=True
+OK    t6-word-0.5-s42 judge=0 cos=0.66 hebrew_ok=True
+OK    t6-word-0.5-s44 judge=0 cos=0.36 hebrew_ok=True
+OK    t6-word-0.4-s44 judge=0 cos=0.41 hebrew_ok=True
+OK    t6-word-0.5-s43 judge=0 cos=0.45 hebrew_ok=True
+pass 2: 0 loop(s) to run, 198 done
+=== 4/5 second judge (Haiku)
+Installed 48 packages in 826ms
+163 to judge again, 0 done
+OK    t1-none-0.0-s44 5
+OK    t1-none-0.0-s42 4
+OK    t1-char-0.1-s42 5
+OK    t1-none-0.0-s43 2
+OK    t1-char-0.1-s44 5
+OK    t1-char-0.1-s43 4
+OK    t1-char-0.2-s43 3
+OK    t1-char-0.2-s42 4
+OK    t1-char-0.2-s44 5
+OK    t1-char-0.3-s43 3
+OK    t1-char-0.3-s42 3
+OK    t1-char-0.3-s44 3
+OK    t1-char-0.4-s44 2
+OK    t1-word-0.1-s42 2
+OK    t1-word-0.1-s43 3
+OK    t1-word-0.1-s44 3
+OK    t1-word-0.2-s42 0
+OK    t1-word-0.2-s43 1
+OK    t1-word-0.3-s42 3
+OK    t1-word-0.2-s44 2
+OK    t1-word-0.4-s42 0
+OK    t1-word-0.3-s43 2
+OK    t1-word-0.5-s44 3
+OK    t1-char-0.4-s42 3
+OK    t1-word-0.4-s43 1
+OK    t1-char-0.4-s43 3
+OK    t2-none-0.0-s43 2
+OK    t2-none-0.0-s42 4
+OK    t2-none-0.0-s44 5
+OK    t2-char-0.1-s42 3
+OK    t2-char-0.1-s44 4
+OK    t2-char-0.1-s43 3
+OK    t2-char-0.2-s43 3
+OK    t2-char-0.2-s42 4
+OK    t2-char-0.2-s44 2
+OK    t2-char-0.3-s42 3
+OK    t2-char-0.3-s43 1
+OK    t2-char-0.3-s44 2
+OK    t2-char-0.4-s44 1
+OK    t2-word-0.1-s42 2
+OK    t2-char-0.5-s44 0
+OK    t2-char-0.4-s42 3
+OK    t2-word-0.1-s44 2
+OK    t2-word-0.1-s43 1
+OK    t2-word-0.2-s42 2
+OK    t2-word-0.2-s43 1
+OK    t2-word-0.2-s44 1
+OK    t2-word-0.3-s44 1
+OK    t2-word-0.3-s42 2
+OK    t2-word-0.3-s43 1
+OK    t2-word-0.4-s42 2
+OK    t3-none-0.0-s42 3
+OK    t3-none-0.0-s43 4
+OK    t3-none-0.0-s44 5
+OK    t3-char-0.1-s44 4
+OK    t3-char-0.1-s42 2
+OK    t3-char-0.1-s43 4
+OK    t3-char-0.2-s42 5
+OK    t3-char-0.2-s43 3
+OK    t3-char-0.3-s42 1
+OK    t3-char-0.2-s44 4
+OK    t3-char-0.3-s43 3
+OK    t3-char-0.3-s44 1
+OK    t3-char-0.4-s44 3
+OK    t3-char-0.4-s43 4
+OK    t3-char-0.5-s42 2
+OK    t3-word-0.1-s44 3
+OK    t3-word-0.1-s42 2
+OK    t3-word-0.1-s43 4
+OK    t3-word-0.2-s43 3
+OK    t3-word-0.2-s42 2
+OK    t3-word-0.4-s42 0
+OK    t3-word-0.2-s44 3
+OK    t3-word-0.3-s42 1
+OK    t4-none-0.0-s44 0
+OK    t4-none-0.0-s42 4
+OK    t4-none-0.0-s43 4
+OK    t4-char-0.1-s43 2
+OK    t4-char-0.1-s44 5
+OK    t4-char-0.1-s42 3
+OK    t4-char-0.2-s42 2
+OK    t4-char-0.2-s44 2
+OK    t4-char-0.2-s43 2
+OK    t4-char-0.3-s43 2
+OK    t4-char-0.3-s44 1
+OK    t4-char-0.3-s42 3
+OK    t4-char-0.4-s42 2
+OK    t4-char-0.4-s43 2
+OK    t4-char-0.5-s42 0
+OK    t4-char-0.5-s43 0
+OK    t4-word-0.1-s42 0
+OK    t4-word-0.1-s43 2
+OK    t4-word-0.1-s44 3
+OK    t4-word-0.2-s42 0
+OK    t4-word-0.2-s43 2
+OK    t4-word-0.3-s42 0
+OK    t4-word-0.2-s44 2
+OK    t4-word-0.3-s43 1
+OK    t4-word-0.3-s44 1
+OK    t4-word-0.4-s42 1
+OK    t4-word-0.4-s43 0
+OK    t4-word-0.4-s44 0
+OK    t4-word-0.5-s42 0
+OK    t5-none-0.0-s42 5
+OK    t5-none-0.0-s43 5
+OK    t5-char-0.1-s42 5
+OK    t5-none-0.0-s44 5
+OK    t4-word-0.5-s44 0
+OK    t5-char-0.1-s43 4
+OK    t5-char-0.2-s42 3
+OK    t5-char-0.1-s44 3
+OK    t5-char-0.2-s43 4
+OK    t5-char-0.2-s44 3
+OK    t5-char-0.3-s42 2
+OK    t5-char-0.3-s43 1
+OK    t5-char-0.3-s44 2
+OK    t5-char-0.4-s42 1
+OK    t5-word-0.1-s42 2
+OK    t5-char-0.4-s43 0
+OK    t5-word-0.1-s44 0
+OK    t5-word-0.2-s42 1
+OK    t5-word-0.2-s43 1
+OK    t5-char-0.5-s43 0
+OK    t5-word-0.1-s43 2
+OK    t5-word-0.3-s42 0
+OK    t5-word-0.3-s43 1
+OK    t5-word-0.3-s44 0
+OK    t5-word-0.2-s44 2
+OK    t5-word-0.4-s42 0
+OK    t6-none-0.0-s43 1
+OK    t5-word-0.4-s44 0
+OK    t6-none-0.0-s42 4
+OK    t6-char-0.1-s42 3
+OK    t6-none-0.0-s44 5
+OK    t6-char-0.1-s43 3
+OK    t6-char-0.2-s42 1
+OK    t6-char-0.2-s43 3
+OK    t6-char-0.1-s44 5
+OK    t6-char-0.2-s44 0
+OK    t6-char-0.3-s42 0
+OK    t6-char-0.3-s43 0
+OK    t6-char-0.4-s42 0
+OK    t6-char-0.3-s44 1
+OK    t6-char-0.4-s43 0
+OK    t6-char-0.4-s44 0
+OK    t6-char-0.5-s42 0
+OK    t6-char-0.5-s43 0
+OK    t6-word-0.1-s42 0
+OK    t6-word-0.1-s43 2
+OK    t6-char-0.5-s44 0
+OK    t6-word-0.1-s44 1
+OK    t6-word-0.2-s44 0
+OK    t6-word-0.2-s42 0
+OK    t6-word-0.2-s43 3
+OK    t6-word-0.3-s42 0
+OK    t6-word-0.4-s42 1
+OK    t6-word-0.3-s43 1
+OK    t6-word-0.4-s43 1
+OK    t6-word-0.3-s44 0
+OK    t6-word-0.5-s42 0
+OK    t6-word-0.4-s44 0
+OK    t6-word-0.5-s44 0
+OK    t6-word-0.5-s43 0
+0 to judge again, 163 done
+=== 5/5 blind labels
+labels/label.html ready: 60 cards
+Total cost: $1.8110 (API-equivalent)
+=== DONE 2026-12-29 14:39:35
