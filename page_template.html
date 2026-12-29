@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Does the meaning survive?</title>
+<style>
+:root{--bg:#fff;--soft:#f4f6f9;--ink:#191919;--mut:#666;--line:#dcdfe4;--blue:#257de0;--orange:#c9541a;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#191919;--soft:#242628;--ink:#efefef;--mut:#a5a5a5;--line:#3d4044;--blue:#6aabf1;--orange:#f8a676;--on:#0b0b0b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+main{max-width:920px;margin:auto;padding:36px 18px 60px}h1{font-size:34px;line-height:1.15;margin:0 0 8px}
+h2{font-size:22px;margin:44px 0 6px}p{max-width:68ch}.mut{color:var(--mut)}
+.ctl{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:end;margin:22px 0;padding:16px;background:var(--soft);border-radius:12px}
+label{font-size:14px;color:var(--mut);display:grid;gap:4px}select,button,input{font:inherit;color:var(--ink)}
+select,button{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 13px}input[type=range]{width:210px;accent-color:var(--blue)}
+button{cursor:pointer;font-weight:600}button.p{background:var(--blue);color:var(--on);border-color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.s{padding:12px 0;border-top:1px solid var(--line)}.s b{font-size:14px;color:var(--mut);font-weight:600}.s p{margin:3px 0 0;max-width:none}
+.r{padding:16px;border-radius:12px;background:var(--soft);margin-top:14px}.big{font-size:22px;font-weight:700}.yes{color:var(--blue)}.no{color:var(--orange)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}img{width:100%;height:auto;background:#fff;border-radius:8px;border:1px solid var(--line)}
+[hidden]{display:none!important}
+</style></head><body><main>
+<h1>Does the meaning survive?</h1>
+<p>A text is damaged with noise, then translated three times by models that never see the original. Read the result, make your own call, and compare it with the independent judge. Every run is real, including the ones a safety filter blocked.</p>
+<div class="ctl">
+<label>Text<select id="t"></select></label>
+<label>Noise<select id="k"><option value="char">letters</option><option value="word">words</option></select></label>
+<label><span>Level: <span id="lv"></span></span><input type="range" id="l" min="0" max="5" value="2"></label>
+<label>Repeat<select id="q"><option>42</option><option>43</option><option>44</option></select></label>
+<button id="rnd">Random run</button></div>
+<div class="s"><b>Original</b><p id="o" dir="auto"></p></div>
+<div class="s"><b>After three translations</b><p id="f" dir="auto"></p></div>
+<div id="ask" class="r"><div class="big">Is the meaning kept?</div><div class="row"><button class="p" data-g="1">Yes</button><button class="p" data-g="0">No</button></div></div>
+<div id="ans" class="r" hidden aria-live="polite"><div class="big" id="v"></div><p id="d"></p><p class="mut" id="sc"></p></div>
+<div id="mid" hidden><div class="s"><b>What the first translator received</b><p id="n" dir="auto"></p></div>
+<div class="s"><b id="h1"></b><p id="s1" dir="auto"></p></div><div class="s"><b id="h2"></b><p id="s2" dir="auto"></p></div></div>
+<h2>The half-life of meaning</h2><p>How much noise breaks half of the translations.</p><img src="halflife.png" alt="Share of runs that keep the meaning against noise level, with the 50% point for letter and word noise">
+<h2>The autopsy</h2><p>How much similarity is already gone at each step, compared with the runs without noise.</p><img src="autopsy.png" alt="Similarity lost after the noise and after each of the three translations">
+<p class="mut">Paloma Benguigui, Bar-Ilan University. <a style="color:var(--blue)" href="https://github.com/palomabenguigui/L09-evals-bonus">Code, data and method</a></p>
+</main><script>
+const D=/*DATA*/{},$=x=>document.getElementById(x),L={en:"English",fr:"French",he:"Hebrew"};let ok=0,n=0,cur;
+const N={t1:"t1 study abstract",t2:"t2 company news",t3:"t3 idioms",t4:"t4 project report",t5:"t5 medicine leaflet",t6:"t6 library (Hebrew)"};
+for(const t in N){const o=document.createElement("option");o.value=t;o.textContent=N[t];$("t").append(o)}
+function show(){const l=+$("l").value,k=l?$("k").value:"none",id=`${$("t").value}-${k}-${(l/10).toFixed(1)}-s${$("q").value}`;
+ $("lv").textContent=l*10+"%";cur=D[id];if(!cur)return;const X=!!cur.x;$("f").textContent=X?"":cur.f;
+ if(X){$("o").textContent=cur.o;$("f").textContent="No translation: the model's safety filter blocked this harmless text because of the noise.";$("ask").hidden=$("ans").hidden=true;$("mid").hidden=false;$("n").textContent=cur.n;$("s1").textContent=$("s2").textContent=$("h1").textContent=$("h2").textContent="";return}
+ $("o").textContent=cur.o;$("f").textContent=cur.f;$("n").textContent=cur.n;
+ $("s1").textContent=cur.a;$("s2").textContent=cur.b;$("h1").textContent="Translation 1: "+L[cur.c[0]];$("h2").textContent="Translation 2: "+L[cur.c[1]];
+ $("ask").hidden=false;$("ans").hidden=$("mid").hidden=true}
+for(const i of["t","k","l","q"])$(i).oninput=show;
+$("rnd").onclick=()=>{const r=m=>Math.floor(Math.random()*m);$("t").selectedIndex=r(6);$("k").selectedIndex=r(2);$("l").value=r(6);$("q").selectedIndex=r(3);show()};
+document.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{const g=b.dataset.g=="1",m=g==cur.k;n++;ok+=m;
+ $("v").textContent=(m?"The judge agrees: ":"The judge disagrees: ")+(cur.k?"meaning kept":"meaning lost");$("v").className="big "+(cur.k?"yes":"no");
+ $("d").textContent=`Judge score ${cur.j} of 5. Cosine similarity ${cur.s.toFixed(2)}. ${cur.r}`+(cur.h?"":" Warning: the Hebrew step did not come out in Hebrew.");
+ $("sc").textContent=`You and the judge agree in ${ok} of ${n}.`;$("ask").hidden=true;$("ans").hidden=$("mid").hidden=false});
+show();
+</script></body></html>
