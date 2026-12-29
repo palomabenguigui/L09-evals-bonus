@@ -7,11 +7,11 @@ A text is damaged with noise and translated three times by models that never see
 **[Try it in the browser](https://palomabenguigui.github.io/L09-evals-bonus/)**: read a final text, decide if the meaning survived, and compare your answer with the judge.
 
 ## Main findings
-1. **Both AI judges are too strict.** Against 40 blind human labels, neither ever accepted a broken text (0 FP), but each rejected 11 of the 19 good ones. In class, with 10 labels, the judge looked perfect (10 of 10).
-2. **A cosine threshold of 0.80 agreed with the human more often than the judges did:** 85.0% with leave-one-out, against 72.5% for each judge.
+1. **Two people do not fully agree on what "meaning kept" is.** On 40 blind texts they agreed in 31 (77.5%, Cohen's kappa 0.54), although each was perfectly consistent with herself.
+2. **So an AI judge can only be as right as the person it is compared with.** Both judges look too strict next to human_a (72.5% agreement) and close to human_b (85% Sonnet, 90% Haiku). In class, with 10 labels from one person, the judge looked perfect.
 3. **Word noise hurts more than letter noise.** By the judge, half of the texts lose their meaning at 5.4% letter noise and at 0.4% word noise.
 4. **Translators repair the surface.** Letter noise of 30% cost 0.68 of cosine similarity, and by the end of the chain almost all of it was back. Our prediction that the damage would stay was wrong.
-5. **A cheap judge did the same job.** Haiku cost 14 times less than Sonnet and had the same agreement with the human.
+5. **A cheap judge did the same job.** Haiku cost 14 times less than Sonnet and agreed with both people at least as often.
 6. **A safety filter blocked 35 of 198 loops**, although every text is harmless. All 35 had at least 30% noise.
 
 ## What changed since class
@@ -21,7 +21,7 @@ A text is damaged with noise and translated three times by models that never see
 | Noise | 5 conditions | 11: none, and 10 to 50% of letters or words |
 | Repeats | 1 | 3 (seeds 42, 43, 44) |
 | Loops | 20 per version | 198, of which 163 finished and 35 were blocked |
-| Human labels | 10 | 40, plus 20 hidden repeats |
+| Human labels | 10, one person | 40 by each of two people, plus 20 hidden repeats |
 | Cosine threshold | 0.85, assumed | 0.80, chosen with a rule fixed in advance |
 | Cost log | per loop | per call |
 
@@ -46,7 +46,7 @@ Pharmacology describes a dose by the level at which half of the cases respond (E
 | letters | 5.4% | 0.9% to 10.9% |
 | words | 0.4% | 0.0% to 2.3% |
 
-The difference is 5.0 points (95% CI 0.3 to 10.1), as predicted. The values are low because even with no noise the judge accepted only 11 of 18 loops. Since the judge is stricter than the human, the true half-lives are probably higher. Details: [halflife.md](results/halflife.md).
+The difference is 5.0 points (95% CI 0.3 to 10.1), as predicted. The values are low because even with no noise the judge accepted only 11 of 18 loops. For a more tolerant reader, such as human_a, the half-lives would probably be higher. Details: [halflife.md](results/halflife.md).
 
 ### 3. Autopsy: where is the meaning lost?
 ![Similarity lost at each step](results/autopsy.png)
@@ -60,19 +60,23 @@ A repaired text can still be wrong. Of the 42 loops with cosine above 0.90, the 
 
 **Which error is more expensive?** A false positive sends a wrong translation to a reader who does not know it is wrong. A false negative only costs a second look. We counted a false positive as three false negatives, before seeing any data.
 
-**Chosen: 0.80**, with 3 FP and 2 FN in 40 texts. The 0.85 used in class has the same 3 FP but 8 FN. Any value from 0.77 to 0.80 costs the same, and the rule takes the highest. Accuracy is 87.5% on the texts used to choose it and 85.0% with leave-one-out. Details: [threshold.md](results/threshold.md).
+**Chosen: 0.80**, with 3 FP and 2 FN in 40 texts. The 0.85 used in class has the same 3 FP but 8 FN. Any value from 0.77 to 0.80 costs the same, and the rule takes the highest. Accuracy is 87.5% on the texts used to choose it and 85.0% with leave-one-out.
+
+**The threshold depends on the reader.** It was chosen with the labels of human_a, before human_b took part. With the stricter labels of human_b, the same rule gives 0.94, and 0.80 would let 10 broken texts through. On the 31 texts where both agree, 0.80 is right in 90.3%. We keep 0.80 because the rule was fixed for the first set of labels, but for a leaflet like t5 we would use the stricter value. Details: [threshold.md](results/threshold.md).
 
 ### 5. Agreement
-| pair | n | agreement | Cohen's kappa |
-|---|---|---|---|
-| annotator, first vs second showing | 20 | 100% | 1.00 |
-| human vs Sonnet judge | 40 | 72.5% | 0.43 |
-| human vs Haiku judge | 40 | 72.5% | 0.43 |
-| Sonnet vs Haiku | 163 | 87% | 0.59 |
+| pair | n | agreement | Cohen's kappa | 95% CI |
+|---|---|---|---|---|
+| **human_a vs human_b** | 40 | 77.5% | **0.54** | 0.31 to 0.77 |
+| human_a, first vs second showing | 20 | 100% | 1.00 | |
+| human_b, first vs second showing | 20 | 100% | 1.00 | |
+| human_a vs Sonnet / Haiku | 40 | 72.5% / 72.5% | 0.43 / 0.43 | |
+| human_b vs Sonnet / Haiku | 40 | 85% / 90% | 0.57 / 0.71 | |
+| Sonnet vs Haiku | 163 | 87% | 0.59 | |
 
-**There is only one human annotator.** The assignment asks for two people, and this project does not have the second. Instead, 20 of the 40 texts came back later without notice, which shows that the labels are stable. It does not show that another person would agree. Details: [agreement.md](results/agreement.md).
+A kappa of 0.54 is usually called moderate. The 9 disagreements all go the same way: human_a accepted the text and human_b did not. This is not carelessness, because each of them repeated all of her 20 answers. They draw the line in different places, for example when a name is damaged or a detail shifts ("every other week" became "last week").
 
-The 11 rejected texts show why the judges disagree with the human. They fail a text for a changed name or a small shift ("every other week" became "last week"), while the human criterion accepts it if the main facts survive.
+The two people disagree about as much as a person and a judge do. More labels from one person would not have shown this. Details and the list of disagreements: [agreement.md](results/agreement.md).
 
 ### 6. Two A/B tests
 | test | one change | H0 | difference | p | effect size | result |
@@ -92,7 +96,7 @@ We did not expect this. Haiku refused to translate 35 noisy versions of harmless
 |---|---|---|
 | tokens | 55% | 45% |
 | cost | 14% | 86% |
-| minutes | 52% | 48% |
+| minutes | 47% | 53% |
 
 In money the project is close to 10/90, almost entirely because of the Sonnet judge ($1.46 of $1.81). Details: [audit.md](results/audit.md).
 
@@ -112,7 +116,7 @@ You need macOS or Linux with zsh, [uv](https://docs.astral.sh/uv/) and the `clau
 ```sh
 ./run_all.sh                                   # all model calls; continues where it stopped
 # open labels/label.html, label the 60 cards, copy the answers
-pbpaste | uv run --python 3.12 import_labels.py
+pbpaste | uv run --python 3.12 import_labels.py     # human_a; add "b" at the end for human_b
 for s in plot halflife autopsy threshold agreement ab_test audit refusals build_page; do
   uv run --python 3.12 $s.py
 done
@@ -121,11 +125,12 @@ done
 Seeds are fixed, prompts are in [prompts/](prompts), and every middle text is in [runs/log.jsonl](runs/log.jsonl). The models themselves are not deterministic, so a new run will give similar numbers, not the same ones.
 
 ## Limits
-- One annotator, who is also the author. During the session she asked whether a slightly changed name counts, and was given the written criterion again.
-- 40 labels from 6 texts, so the intervals are wide.
+- human_a is the author. During her session she asked whether a slightly changed name counts, and was given the written criterion again. human_b did not get that extra explanation, which may explain part of the difference.
+- human_b is a friend of the author, added after the first analysis. PREREGISTRATION.md planned one annotator and has not been changed. Her answers were sent as text and her time (8 minutes) is self-reported.
+- 40 texts from 6 originals, so the intervals are wide.
 - Haiku is both translator and second judge. Each call is a new process, but it may be kinder to its own style.
 - The judge reads the cosine value in its input, so the two are not fully independent.
 - In the pilot (t1), blocked texts were tried again several times. From the second text on, each was tried once. The rule changed after the pilot.
 
 ## How it was made
-The code, analysis and text were produced with Claude under my direction. The 60 human labels are mine.
+The code, analysis and text were produced with Claude under my direction. The labels of human_a are mine and those of human_b are a friend's.

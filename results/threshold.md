@@ -14,3 +14,7 @@
 **Chosen: 0.80** (rule fixed before the data, see PREREGISTRATION.md). Same minimum cost at: 0.77, 0.78, 0.79, 0.80.
 
 Accuracy at 0.80: 87.5% on the same 40 texts used to choose it; 85.0% with leave-one-out, which is the fairer figure.
+
+Sensitivity, human_b's labels (n=40): the same rule gives 0.94; at 0.80 there are 10 FP and 0 FN, accuracy 75.0%.
+
+Sensitivity, only the texts where both people agree (n=31): the same rule gives 0.94; at 0.80 there are 3 FP and 0 FN, accuracy 90.3%.

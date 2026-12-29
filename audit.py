@@ -15,9 +15,9 @@ G = {"Product: 3 translators": lambda c: c["role"] == "product",
      "Test: embeddings (local)": lambda c: c["step"] == "embeddings"}
 S = {n: [len(s := [c for c in calls if f(c)]), sum(c["in"] for c in s), sum(c["out"] for c in s),
          sum(c["cost"] for c in s), sum(c["seconds"] for c in s) / 60] for n, f in G.items()}
-note = (ROOT / "labels/time.txt")
-if note.exists():
-    S["Test: human labels"] = [60, 0, 0, 0.0, float(re.search(r"[\d.]+", note.read_text()).group())]
+for who, suf in (("human_a", ""), ("human_b", "-b")):
+    m = float(re.search(r"[\d.]+", (ROOT / f"labels/time{suf}.txt").read_text()).group())
+    S[f"Test: labels by {who}"] = [60, 0, 0, 0.0, m]
 tot = [sum(v[i] for v in S.values()) for i in range(5)]
 L = ["# 10/90 audit\n", "| part | calls or items | tokens in | tokens out | cost (API-equivalent) | minutes |", "|---|---|---|---|---|---|"]
 L += [f"| {n} | {v[0]} | {v[1]:,} | {v[2]:,} | ${v[3]:.3f} | {v[4]:.1f} |" for n, v in S.items()]

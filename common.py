@@ -56,9 +56,9 @@ def refusals():
     return out
 
 
-def labels():
-    """id -> True/False, first showing only (labels/labels.csv)."""
-    return {r["id"]: r["label"] == "y" for r in read(ROOT / "labels/labels.csv") if r["round"] == "1"}
+def labels(suffix="", rnd="1"):
+    """id -> True/False. suffix "" = human_a, "-b" = human_b; rnd "2" = hidden repeats."""
+    return {r["id"]: r["label"] == "y" for r in read(ROOT / f"labels/labels{suffix}.csv") if r["round"] == rnd}
 
 
 def confusion(pred, truth):

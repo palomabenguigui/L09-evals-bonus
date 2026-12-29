@@ -40,5 +40,14 @@ for n in range(len(ids)):
 c = C[best]
 L.append(f"\nAccuracy at {T[best]:.2f}: {(c['tp'] + c['tn']) / len(ids):.1%} on the same 40 texts used to choose it; "
          f"{hit / len(ids):.1%} with leave-one-out, which is the fairer figure.")
+for name, lb in (("human_b's labels", labels("-b")), ("only the texts where both people agree",
+                 {i: lab[i] for i in ids if lab[i] == labels("-b")[i]})):
+    k = sorted(lb)
+    cs = [confusion([cos[i] >= t for i in k], [lb[i] for i in k]) for t in T]
+    v = [3 * c["fp"] + c["fn"] for c in cs]
+    b = max(i for i, x in enumerate(v) if x == min(v))
+    at = cs[best]
+    L.append(f"\nSensitivity, {name} (n={len(k)}): the same rule gives {T[b]:.2f}; at {T[best]:.2f} there are "
+             f"{at['fp']} FP and {at['fn']} FN, accuracy {(at['tp'] + at['tn']) / len(k):.1%}.")
 (RES / "threshold.md").write_text("\n".join(L) + "\n", encoding="utf-8")
 print("\n".join(L))
