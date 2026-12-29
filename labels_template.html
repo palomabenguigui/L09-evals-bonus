@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Etiquetas a ciegas</title>
+<style>
+body{font:17px/1.55 system-ui,sans-serif;margin:0;background:#f9f9f9;color:#191919}
+main{max-width:860px;margin:auto;padding:20px 16px 40px}
+.bar{height:6px;background:#e7e7e7;border-radius:3px}.bar i{display:block;height:6px;background:#257de0;border-radius:3px}
+.t{background:#fff;border:1px solid #e0e0e0;border-radius:10px;padding:14px 18px;margin:12px 0}
+.t b{display:block;font-size:14px;color:#666}.t p{margin:4px 0 0}
+button{font:600 17px system-ui;padding:14px 22px;border-radius:10px;border:1px solid #c2c2c2;background:#fff;color:#191919;cursor:pointer}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row .a{flex:1;min-width:130px}
+.on{background:#257de0;color:#fff;border-color:#257de0}
+small{color:#666}textarea{width:100%;height:130px;font:14px monospace;box-sizing:border-box}
+</style></head><body><main id="m"></main><script>
+const I=/*ITEMS*/[],K="labels-bonus";let s={a:{},i:0,t:0},last=0;
+try{s=JSON.parse(localStorage.getItem(K))||s}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}};
+const m=document.getElementById("m"),E=(t,x,p)=>{const e=document.createElement(t);if(x)e.textContent=x;p&&p.append(e);return e};
+function put(v){const n=Date.now();if(last)s.t+=Math.min(n-last,120000);last=n;s.a[I[s.i].c]=v;s.i++;save();draw()}
+function draw(){m.replaceChildren();if(!last)last=Date.now();
+ if(s.i>=I.length){E("h1","Terminado",m);E("p","Copia este texto y pégalo en el chat con Claude.",m);
+  const x=E("textarea","",m);x.value=I.map(q=>q.c+s.a[q.c]).join(" ")+" min="+(s.t/60000).toFixed(1);x.readOnly=true;
+  const r=E("div","",m);r.className="row";const c=E("button","Copiar",r);c.onclick=()=>{x.select();document.execCommand("copy");c.textContent="Copiado"};
+  E("button","Volver a la última",r).onclick=()=>{s.i--;save();draw()};return}
+ const q=I[s.i],b=E("div","",m);b.className="bar";E("i","",b).style.width=100*s.i/I.length+"%";
+ E("small",(s.i+1)+" de "+I.length,m);
+ for(const[h,k]of[["Original","o"],["Final","f"]]){const d=E("div","",m);d.className="t";E("b",h,d);const p=E("p",q[k],d);p.dir="auto"}
+ E("p","¿Se conserva el significado?",m).style.fontWeight=600;
+ const r=E("div","",m);r.className="row";
+ for(const[h,v]of[["Sí (S)","y"],["No (N)","n"]]){const z=E("button",h,r);z.className="a"+(s.a[q.c]==v?" on":"");z.onclick=()=>put(v)}
+ const p=E("p","",m);if(s.i){const z=E("button","Anterior",p);z.onclick=()=>{s.i--;save();draw()}}
+ E("small","Sí: quien lea el final se queda con los mismos hechos y decisiones principales. Vale si hay nombres deformados o frases torpes. No: falta o sobra una negación, cambia un número clave o se pierde el mensaje.",m);}
+onkeydown=e=>{if(s.i<I.length){if("sSyY".includes(e.key))put("y");if("nN".includes(e.key))put("n")}};
+draw();
+</script></body></html>
